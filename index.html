@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>شب یلدا</title>
+  <meta name="theme-color" content="#061316">
+  <meta name="description"
+    content="در بلندترین شب سال نیت کن و فال حافظ، عشق یا امید بگیر. غزل کامل حافظ را با تعبیرش بخوان و با عزیزانت به اشتراک بگذار.">
+  <meta property="og:site_name" content="شب یلدا">
+  <meta property="og:title" content="شب یلدا">
+  <meta property="og:description" content="نیت کن و پیام امشبت را در فال حافظ، عشق یا امید پیدا کن.">
+  <link rel="icon" href="assets/images/moon.svg">
+  <link rel="preload" href="assets/fonts/vazir.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+  <script defer src="js/fortunes.js"></script>
+  <script defer src="js/hafez-engine.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="stars" viewBox="0 0 24 24">
+      <path d="M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3ZM19 1V8M15.5 4.5H22.5M20 17V21M18 19H22" />
+    </symbol>
+    <symbol id="book" viewBox="0 0 32 32">
+      <path
+        d="M16 9Q11 5 3 6V25Q11 24 16 28Q21 24 29 25V6Q21 5 16 9V28M7 11Q10 11 12 12M7 16Q10 16 12 17M25 11Q22 11 20 12M25 16Q22 16 20 17" />
+    </symbol>
+    <symbol id="heart" viewBox="0 0 32 32">
+      <path d="M16 27C13 24 3 18 3 11.5A7 7 0 0 1 16 8A7 7 0 0 1 29 11.5C29 18 19 24 16 27Z" />
+    </symbol>
+    <symbol id="sun" viewBox="0 0 32 32">
+      <path d="M2 22H30M6 27H26M9 22A7 7 0 0 1 23 22M16 3V9M4 9L8 13M28 9L24 13M2 17L4 18M30 17L28 18" />
+    </symbol>
+  </svg>
+  <div class="scene" aria-hidden="true">
+    <img id="photo" alt="" fetchpriority="high">
+    <script>
+      const image = document.getElementById('photo');
+      const portrait = matchMedia('(max-width: 760px), (max-aspect-ratio: 1/1)');
+      function loadScene() {
+        const file = portrait.matches ? 'mobile' : 'night';
+        const local = `assets/images/${file}.webp`;
+        const width = portrait.matches ? 1000 : 2048;
+        image.onerror = () => {image.onerror = null; image.src = local;};
+        image.src = location.hostname.endsWith('.netlify.app')
+          ? `/.netlify/images?url=/${local}&w=${Math.min(width, Math.ceil(innerWidth * devicePixelRatio / 320) * 320)}&fm=webp&q=88` : local;
+      }
+      loadScene();
+      portrait.addEventListener('change', loadScene);
+    </script>
+    <div class="dust"></div>
+  </div>
+  <header>
+    <div class="brand" dir="ltr">Yalda Night<img src="assets/images/moon.svg" width="40" height="40" alt=""></div>
+    <div class="tools">
+      <button class="round glass" id="settings" aria-label="تنظیمات" aria-haspopup="dialog"><svg viewBox="0 0 24 24">
+          <path d="M3 7H6M12 7H21M3 17H13M19 17H21" />
+          <circle cx="9" cy="7" r="3" />
+          <circle cx="16" cy="17" r="3" />
+        </svg></button>
+      <button class="round glass" id="info" aria-label="راهنمای فال" aria-haspopup="dialog"><svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11V16M12 7.5V8" />
+        </svg></button>
+    </div>
+  </header>
+  <main>
+    <div class="welcome">
+      <h1><img src="assets/images/yalda.svg" alt="شب یلدا"></h1>
+      <p class="tagline">یک شب، هزار قصه، یک فال برای تو</p>
+      <div class="ornament" aria-hidden="true"><svg viewBox="0 0 64 28">
+          <path d="M32 1Q33 12 45 14Q33 16 32 27Q31 16 19 14Q31 12 32 1Z" />
+          <path d="M11 10L15 14L11 18L7 14ZM53 10L57 14L53 18L49 14Z" fill="currentColor" />
+        </svg></div>
+      <div class="categories" role="radiogroup" aria-label="نوع فال">
+        <button class="glass category" role="radio" aria-checked="true" data-category="hafez"><svg>
+            <use href="#book" />
+          </svg>فال حافظ</button>
+        <button class="glass category" role="radio" aria-checked="false" tabindex="-1" data-category="love"><svg>
+            <use href="#heart" />
+          </svg>فال عشق</button>
+        <button class="glass category" role="radio" aria-checked="false" tabindex="-1" data-category="hope"><svg>
+            <use href="#sun" />
+          </svg>فال امید</button>
+      </div>
+      <button class="cta" id="start-btn" aria-haspopup="dialog"><svg>
+          <use href="#stars" />
+        </svg>گرفتن فال من</button>
+    </div>
+  </main>
+  <dialog class="glass" id="reveal" aria-labelledby="heading">
+    <div class="panel">
+      <button id="close-btn" class="round glass" aria-label="بستن"><svg viewBox="0 0 24 24">
+          <path d="M6 6L18 18M6 18L18 6" />
+        </svg></button>
+      <svg class="emblem" aria-hidden="true">
+        <use href="#stars" />
+      </svg>
+      <div class="reading" tabindex="0" role="region" aria-labelledby="heading">
+        <h2 tabindex="-1" id="heading"></h2>
+        <section id="intention" hidden>
+          <p>چشم‌هایت را لحظه‌ای ببند، نیت کن و هر وقت آماده بودی فالت را بگیر.</p>
+          <button class="cta" id="ready-btn">آماده‌ام</button>
+        </section>
+        <section id="settings-view" hidden>
+          <label>متن درشت‌تر برای خواندن فال<input type="checkbox" id="large"></label>
+          <label>کاهش حرکت‌ها<input type="checkbox" id="motion"></label>
+        </section>
+        <section id="help" hidden>
+          <p>یکی از سه فال را انتخاب کن و «گرفتن فال من» را بزن. نیت کن و با انتخاب «آماده‌ام» پیامت را بخوان.</p>
+          <p>فال حافظ از میان ۴۹۵ غزل دیوان، یک غزل کامل با تعبیرش نشان می‌دهد. فال عشق و امید پیام‌های کوتاه دارند. تا
+            وقتی این صفحه باز است، هر فال تنها پس از خواندن همهٔ پیام‌های همان دسته تکرار می‌شود.</p>
+        </section>
+        <section id="error" hidden>
+          <p>متن فال در دسترس نیست. اتصال خود را بررسی کن و دوباره تلاش کن.</p><button id="retry" class="cta">تلاش
+            دوباره</button>
+        </section>
+        <section id="result" hidden>
+          <h3 id="result-title"></h3>
+          <blockquote id="result-body"></blockquote>
+          <div class="interpretation">
+            <h3>تعبیر فال تو</h3>
+            <p id="result-interpretation"></p>
+          </div>
+          <p id="result-closing"></p>
+          <div class="actions">
+            <button class="cta" id="new-btn">دریافت فال جدید</button>
+            <button class="glass" id="copy-btn">کپی متن فال</button>
+            <button class="glass" id="share-btn">اشتراک‌گذاری</button>
+            <button id="home-btn">بازگشت به صفحهٔ اصلی</button>
+          </div>
+        </section>
+      </div>
+      <div id="toast" role="status"></div>
+    </div>
+  </dialog>
+</body>
+
+</html>
